@@ -3,14 +3,14 @@ kind: ConfigMap
 metadata:
   name: halo-config
 data:
-  PESAN: "Halo dari GitOps!"
+  PESAN: "Halo dari GitOps versi 2!"
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: halo
 spec:
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
       app: halo
