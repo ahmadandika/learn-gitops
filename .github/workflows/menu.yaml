@@ -1,4 +1,3 @@
-cat > ~/Projects/learn-gitops/.github/workflows/menu.yaml <<'EOF'
 name: build-menu
 
 on:
@@ -44,4 +43,3 @@ jobs:
           git config user.email "actions@github.com"
           git commit -am "update image menu ke ${{ github.sha }}"
           git push
-EOF
