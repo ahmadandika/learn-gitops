@@ -1,3 +1,4 @@
+cat > ~/Projects/learn-gitops/.github/workflows/menu.yaml <<'EOF'
 name: build-menu
 
 on:
@@ -5,10 +6,14 @@ on:
     branches: [master]
     paths:
       - "menu-app/**"
+      - ".github/workflows/menu.yaml"
 
 permissions:
   contents: write
   packages: write
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/menu-app
 
 jobs:
   build:
@@ -30,12 +35,13 @@ jobs:
           context: menu-app
           platforms: linux/arm64
           push: true
-          tags: ghcr.io/USERNAME/menu-app:${{ github.sha }}
+          tags: ${{ env.IMAGE }}:${{ github.sha }}
 
       - name: Update tag image di YAML
         run: |
-          sed -i "s|image: .*menu-app:.*|image: ghcr.io/USERNAME/menu-app:${{ github.sha }}|" menu/app.yaml
+          sed -i "s|image: .*menu-app:.*|image: ${{ env.IMAGE }}:${{ github.sha }}|" menu/app.yaml
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git commit -am "update image menu ke ${{ github.sha }}"
           git push
+EOF
