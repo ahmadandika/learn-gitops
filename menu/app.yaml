@@ -76,7 +76,7 @@ spec:
     spec:
       containers:
         - name: menu
-          image: ghcr.io/ahmadandika/menu-app:b05e6d3b26ec29b79f1dac2a4a10f6c4f2840280
+          image: ghcr.io/ahmadandika/menu-app:6b0313acdf93ff6c33a788346c89f91ea385e7a1
           envFrom:
             - configMapRef:
                 name: menu-config
