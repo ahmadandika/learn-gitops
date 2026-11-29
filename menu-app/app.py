@@ -20,7 +20,7 @@ class Menu(BaseHTTPRequestHandler):
             daftar = "".join(f"<li>{r[0]}</li>" for r in cur.fetchall())
             conn.commit()
             conn.close()
-            isi = f"<h1>{os.environ.get('JUDUL', 'Menu')}</h1><ul>{daftar}</ul>"
+            isi = f"<h1>{os.environ.get('JUDUL', 'Menu')}</h1><p>Versi CI/CD</p><ul>{daftar}</ul>"
             self.send_response(200)
         except Exception as e:
             isi = f"<h1>Database error</h1><p>{e}</p>"
